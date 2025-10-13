@@ -170,7 +170,7 @@ const UserDetail = ({ setIsLoading }) => {
               : "text-indigo-600 font-semibold hover:text-indigo-800"
           }
         >
-          <span className="sm:hidden">&larr;</span>
+          <span className="sm:hidden">&larr;Back</span>
           <span className="hidden sm:inline">&larr; Back to User List</span>
         </Link>
       </div>

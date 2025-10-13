@@ -73,7 +73,7 @@ const Comments = ({ setIsLoading }) => {
               : "text-blue-500 font-semibold hover:text-blue-400"
           }
         >
-          <span className="sm:hidden">&larr;</span>
+          <span className="sm:hidden">&larr;Back</span>
           <span className="hidden sm:inline">&larr; Back to Posts</span>
         </Link>
       </div>
