@@ -1,6 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
+import { ThemeContext } from "../context/ThemeContext";
 
 const EditUser = ({ userToEdit, updateUser, onCancel }) => {
+  const { theme } = useContext(ThemeContext);
+
   const [formData, setFormData] = useState({
     name: "",
     username: "",
@@ -59,108 +62,39 @@ const EditUser = ({ userToEdit, updateUser, onCancel }) => {
 
   return (
     <>
-      {/* Fully transparent blurred backdrop */}
+      <div onClick={onCancel} className="fixed inset-0 backdrop-blur-sm z-40"></div>
+
       <div
-        onClick={onCancel}
-        className="fixed inset-0 backdrop-blur-sm z-40"
-      ></div>
-
-      {/* Modal */}
-      <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 
+        className={`fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 
         w-11/12 sm:w-3/4 md:w-2/3 lg:w-2/5 max-h-[90vh] overflow-y-auto
-        bg-white/95 p-4 sm:p-6 md:p-8 rounded-3xl shadow-lg border border-gray-100 backdrop-blur-md">
-
-        <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center text-gray-800">
+        p-4 sm:p-6 md:p-8 rounded-3xl shadow-lg border backdrop-blur-md
+        ${theme === "dark" ? "bg-gray-800 border-gray-700 text-white" : "bg-white border-gray-300 text-gray-800"}`}
+      >
+        <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center">
           Edit User
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-          {/* Name */}
-          <div className="flex flex-col">
-            <label className="text-gray-700 font-medium mb-1 text-sm sm:text-base">Name</label>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className="border border-gray-300 rounded-xl px-3 sm:px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base"
-            />
-          </div>
-
-          {/* Username */}
-          <div className="flex flex-col">
-            <label className="text-gray-700 font-medium mb-1 text-sm sm:text-base">Username</label>
-            <input
-              type="text"
-              name="username"
-              value={formData.username}
-              onChange={handleChange}
-              className="border border-gray-300 rounded-xl px-3 sm:px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base"
-            />
-          </div>
-
-          {/* Email */}
-          <div className="flex flex-col">
-            <label className="text-gray-700 font-medium mb-1 text-sm sm:text-base">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="border border-gray-300 rounded-xl px-3 sm:px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base"
-            />
-          </div>
-
-          {/* Phone */}
-          <div className="flex flex-col">
-            <label className="text-gray-700 font-medium mb-1 text-sm sm:text-base">Phone</label>
-            <input
-              type="text"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              className="border border-gray-300 rounded-xl px-3 sm:px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base"
-            />
-          </div>
-
-          {/* Website */}
-          <div className="flex flex-col">
-            <label className="text-gray-700 font-medium mb-1 text-sm sm:text-base">Website</label>
-            <input
-              type="text"
-              name="website"
-              value={formData.website}
-              onChange={handleChange}
-              className="border border-gray-300 rounded-xl px-3 sm:px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base"
-            />
-          </div>
-
-          {/* Company Name */}
-          <div className="flex flex-col">
-            <label className="text-gray-700 font-medium mb-1 text-sm sm:text-base">Company Name</label>
-            <input
-              type="text"
-              name="companyName"
-              value={formData.companyName}
-              onChange={handleChange}
-              className="border border-gray-300 rounded-xl px-3 sm:px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base"
-            />
-          </div>
-
-          {/* City */}
-          <div className="flex flex-col">
-            <label className="text-gray-700 font-medium mb-1 text-sm sm:text-base">City</label>
-            <input
-              type="text"
-              name="city"
-              value={formData.city}
-              onChange={handleChange}
-              className="border border-gray-300 rounded-xl px-3 sm:px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base"
-            />
-          </div>
+          {["name","username","email","phone","website","companyName","city"].map((field) => (
+            <div className="flex flex-col" key={field}>
+              <label className="font-medium mb-1 text-sm sm:text-base">
+                {field === "companyName" ? "Company Name" : field.charAt(0).toUpperCase() + field.slice(1)}
+              </label>
+              <input
+                type="text"
+                name={field}
+                value={formData[field]}
+                onChange={handleChange}
+                className={`border rounded-xl px-3 sm:px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base ${
+                  theme === "dark"
+                    ? "border-gray-600 bg-gray-700 text-white"
+                    : "border-gray-400 bg-white text-gray-800"
+                }`}
+              />
+            </div>
+          ))}
         </div>
 
-        {/* Buttons */}
         <div className="flex flex-col sm:flex-row justify-between mt-6 gap-3">
           <button
             onClick={handleRemoveAll}
@@ -172,7 +106,11 @@ const EditUser = ({ userToEdit, updateUser, onCancel }) => {
           <div className="flex flex-col sm:flex-row gap-3">
             <button
               onClick={onCancel}
-              className="bg-gray-100 text-gray-700 font-semibold px-6 py-2 rounded-xl hover:bg-gray-200 transition text-sm sm:text-base"
+              className={`px-6 py-2 rounded-xl font-semibold text-sm sm:text-base transition ${
+                theme === "dark"
+                  ? "bg-gray-700 text-white hover:bg-gray-600"
+                  : "bg-gray-100 text-gray-800 hover:bg-gray-200"
+              }`}
             >
               Cancel
             </button>

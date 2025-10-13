@@ -1,42 +1,54 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useContext } from "react";
 import { useParams, Link } from "react-router-dom";
 import { fetchUserPosts } from "../api/userService";
+import { ThemeContext } from "../context/ThemeContext";
 
 // Shimmer skeleton effect
 const shimmerClass =
-  "bg-gray-300 relative overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-r before:from-gray-300 before:via-gray-200 before:to-gray-300 before:animate-shimmer";
+  "relative overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-r before:from-gray-300 before:via-gray-200 before:to-gray-300 before:animate-shimmer";
 
-const PostCard = ({ post }) => (
-  <div className="bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-2xl shadow-lg border border-gray-200 p-6 transform transition-transform duration-200 hover:-translate-y-1 hover:scale-105 hover:shadow-2xl will-change-transform flex flex-col justify-between">
-    <div>
-      <h3 className="text-xl font-semibold text-gray-800 mb-2 line-clamp-2">{post.title}</h3>
-      <p className="text-gray-600 text-sm leading-relaxed line-clamp-4">{post.body}</p>
+const PostCard = ({ post, theme }) => {
+  const cardBg = theme === "dark"
+    ? "bg-gray-800 text-gray-100 border-gray-700"
+    : "bg-gradient-to-br from-white via-gray-50 to-gray-100 text-gray-900 border-gray-200";
+
+  const linkColor = theme === "dark" ? "text-green-400 hover:text-green-300" : "text-green-600 hover:text-green-700";
+
+  return (
+    <div className={`rounded-2xl shadow-lg border p-6 transform transition-transform duration-200 hover:-translate-y-1 hover:scale-105 hover:shadow-2xl will-change-transform flex flex-col justify-between ${cardBg}`}>
+      <div>
+        <h3 className="text-xl font-semibold mb-2 line-clamp-2">{post.title}</h3>
+        <p className="text-sm leading-relaxed line-clamp-4">{post.body}</p>
+      </div>
+      <Link
+        to={`/post/${post.id}/comments`}
+        state={{ userId: post.userId }}
+        className={`mt-4 inline-block font-semibold transition-colors ${linkColor}`}
+      >
+        View Comments →
+      </Link>
     </div>
-    <Link
-      to={`/post/${post.id}/comments`}
-      state={{ userId: post.userId }} // pass userId to comments page
-      className="mt-4 inline-block text-green-600 font-semibold hover:text-green-700 transition-colors"
-    >
-      View Comments →
-    </Link>
-  </div>
-);
+  );
+};
 
-const PostSkeleton = () => (
-  <div className={`rounded-2xl p-6 h-56 mt-6 ${shimmerClass}`}>
-    <div className="h-6 w-3/4 bg-white mb-3 rounded"></div>
-    <div className="h-4 w-full bg-white mb-2 rounded"></div>
-    <div className="h-4 w-full bg-white mb-2 rounded"></div>
-    <div className="h-4 w-5/6 bg-white rounded"></div>
-  </div>
-);
+const PostSkeleton = ({ theme }) => {
+  const skeletonBg = theme === "dark" ? "bg-gray-700" : "bg-gray-300";
+  return (
+    <div className={`rounded-2xl p-6 h-56 mt-6 ${shimmerClass} ${skeletonBg}`}>
+      <div className="h-6 w-3/4 mb-3 rounded bg-white"></div>
+      <div className="h-4 w-full mb-2 rounded bg-white"></div>
+      <div className="h-4 w-full mb-2 rounded bg-white"></div>
+      <div className="h-4 w-5/6 rounded bg-white"></div>
+    </div>
+  );
+};
 
 const UserDetail = ({ setIsLoading }) => {
+  const { theme } = useContext(ThemeContext);
   const { id } = useParams();
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
 
@@ -71,44 +83,24 @@ const UserDetail = ({ setIsLoading }) => {
   const PaginationControls = () => {
     if (totalPages <= 1) return null;
     const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+    const btnBase = "px-3 py-1 rounded-md font-medium transition";
+    const prevNextBase = "px-4 py-2 rounded-md text-sm font-semibold transition";
+
+    const bgInactive = theme === "dark" ? "bg-gray-600 text-gray-400 cursor-not-allowed" : "bg-gray-200 text-gray-500 cursor-not-allowed";
+    const bgActive = theme === "dark" ? "bg-indigo-700 text-white hover:bg-indigo-600" : "bg-indigo-500 text-white hover:bg-indigo-600";
+    const pageInactive = theme === "dark" ? "bg-gray-700 text-gray-300 hover:bg-indigo-800" : "bg-gray-100 text-gray-700 hover:bg-indigo-100";
 
     return (
       <div className="flex justify-center items-center gap-2 mt-8 flex-wrap">
-        <button
-          onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-          disabled={currentPage === 1}
-          className={`px-4 py-2 rounded-md text-sm font-semibold transition ${
-            currentPage === 1
-              ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-              : "bg-indigo-500 text-white hover:bg-indigo-600"
-          }`}
-        >
+        <button onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))} disabled={currentPage === 1} className={`${prevNextBase} ${currentPage === 1 ? bgInactive : bgActive}`}>
           &laquo; Previous
         </button>
-
         {pages.map((page) => (
-          <button
-            key={page}
-            onClick={() => setCurrentPage(page)}
-            className={`px-3 py-1 rounded-md font-medium transition ${
-              currentPage === page
-                ? "bg-indigo-600 text-white"
-                : "bg-gray-100 hover:bg-indigo-100 text-gray-700"
-            }`}
-          >
+          <button key={page} onClick={() => setCurrentPage(page)} className={`${btnBase} ${currentPage === page ? bgActive : pageInactive}`}>
             {page}
           </button>
         ))}
-
-        <button
-          onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-          disabled={currentPage === totalPages}
-          className={`px-4 py-2 rounded-md text-sm font-semibold transition ${
-            currentPage === totalPages
-              ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-              : "bg-indigo-500 text-white hover:bg-indigo-600"
-          }`}
-        >
+        <button onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))} disabled={currentPage === totalPages} className={`${prevNextBase} ${currentPage === totalPages ? bgInactive : bgActive}`}>
           Next &raquo;
         </button>
       </div>
@@ -118,28 +110,30 @@ const UserDetail = ({ setIsLoading }) => {
   if (loading) {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-        {Array(itemsPerPage).fill(0).map((_, i) => <PostSkeleton key={i} />)}
+        {Array(itemsPerPage).fill(0).map((_, i) => <PostSkeleton key={i} theme={theme} />)}
       </div>
     );
   }
 
   if (error) return <h2 className="text-center text-red-500 mt-6">{error}</h2>;
 
+  const titleGradient = theme === "dark" ? "bg-gradient-to-r from-indigo-400 to-blue-400 text-transparent bg-clip-text" : "bg-gradient-to-r from-indigo-600 to-blue-500 text-transparent bg-clip-text";
+
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <Link to="/" className="text-indigo-600 font-semibold hover:text-indigo-800">
+        <Link to="/" className={theme === "dark" ? "text-indigo-400 font-semibold hover:text-indigo-300" : "text-indigo-600 font-semibold hover:text-indigo-800"}>
           &larr; Back to User List
         </Link>
       </div>
 
-      <h1 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-indigo-600 to-blue-500 text-transparent bg-clip-text">
+      <h1 className={`text-3xl font-bold text-center mb-8 ${titleGradient}`}>
         Posts by User {id}
       </h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {currentPosts.map((post) => (
-          <PostCard key={post.id} post={post} />
+          <PostCard key={post.id} post={post} theme={theme} />
         ))}
       </div>
 

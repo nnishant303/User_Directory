@@ -1,0 +1,15 @@
+/* Tailwind dark mode support */
+:root {
+  --bg-color: #f9fafb;
+  --text-color: #111827;
+}
+
+.dark {
+  --bg-color: #1f2937;
+  --text-color: #f9fafb;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
