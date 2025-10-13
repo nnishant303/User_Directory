@@ -10,31 +10,35 @@ const shimmerClass =
 const PostCard = ({ post, theme }) => {
   const cardBg = theme === "dark"
     ? "bg-gray-800 text-gray-100 border-gray-700"
-    : "bg-gradient-to-br from-white via-gray-50 to-gray-100 text-gray-900 border-gray-200";
+    : "bg-white text-gray-900 border-gray-200";
 
   const linkColor = theme === "dark" ? "text-green-400 hover:text-green-300" : "text-green-600 hover:text-green-700";
 
   return (
-    <div className={`rounded-2xl shadow-lg border p-6 transform transition-transform duration-200 hover:-translate-y-1 hover:scale-105 hover:shadow-2xl will-change-transform flex flex-col justify-between ${cardBg}`}>
-      <div>
-        <h3 className="text-xl font-semibold mb-2 line-clamp-2">{post.title}</h3>
-        <p className="text-sm leading-relaxed line-clamp-4">{post.body}</p>
-      </div>
-      <Link
-        to={`/post/${post.id}/comments`}
-        state={{ userId: post.userId }}
-        className={`mt-4 inline-block font-semibold transition-colors ${linkColor}`}
-      >
-        View Comments →
-      </Link>
-    </div>
+  <div
+  className={`rounded-2xl border p-6 transform transition-all duration-200 hover:scale-105 hover:shadow-lg flex flex-col justify-between h-full ${cardBg}`}
+>
+  <div className="flex-1">
+    <h3 className="text-xl font-semibold mb-2 line-clamp-2">{post.title}</h3>
+    <p className="text-sm leading-relaxed line-clamp-4">{post.body}</p>
+  </div>
+
+  <Link
+    to={`/post/${post.id}/comments`}
+    state={{ userId: post.userId }}
+    className={`mt-4 inline-block font-semibold transition-colors ${linkColor}`}
+  >
+    View Comments →
+  </Link>
+</div>
+
   );
 };
 
 const PostSkeleton = ({ theme }) => {
   const skeletonBg = theme === "dark" ? "bg-gray-700" : "bg-gray-300";
   return (
-    <div className={`rounded-2xl p-6 h-56 mt-6 ${shimmerClass} ${skeletonBg}`}>
+    <div className={`rounded-2xl p-6 h-56 ${shimmerClass} ${skeletonBg}`}>
       <div className="h-6 w-3/4 mb-3 rounded bg-white"></div>
       <div className="h-4 w-full mb-2 rounded bg-white"></div>
       <div className="h-4 w-full mb-2 rounded bg-white"></div>
@@ -82,6 +86,7 @@ const UserDetail = ({ setIsLoading }) => {
 
   const PaginationControls = () => {
     if (totalPages <= 1) return null;
+
     const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
     const btnBase = "px-3 py-1 rounded-md font-medium transition";
     const prevNextBase = "px-4 py-2 rounded-md text-sm font-semibold transition";
@@ -117,17 +122,15 @@ const UserDetail = ({ setIsLoading }) => {
 
   if (error) return <h2 className="text-center text-red-500 mt-6">{error}</h2>;
 
-  const titleGradient = theme === "dark" ? "bg-gradient-to-r from-indigo-400 to-blue-400 text-transparent bg-clip-text" : "bg-gradient-to-r from-indigo-600 to-blue-500 text-transparent bg-clip-text";
-
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between  mt-7">
         <Link to="/" className={theme === "dark" ? "text-indigo-400 font-semibold hover:text-indigo-300" : "text-indigo-600 font-semibold hover:text-indigo-800"}>
           &larr; Back to User List
         </Link>
       </div>
 
-      <h1 className={`text-3xl font-bold text-center mb-8 ${titleGradient}`}>
+      <h1 className={`text-3xl font-bold text-center mb-8 ${theme === "dark" ? "text-gray-100" : "text-gray-900"}`}>
         Posts by User {id}
       </h1>
 

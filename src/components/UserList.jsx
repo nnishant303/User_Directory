@@ -1,21 +1,16 @@
-// src/components/UserList.jsx
 import React, { useState, useMemo, useContext } from "react";
 import UserCard from "./UserCard";
 import { ThemeContext } from "../context/ThemeContext";
 
-// Shimmer effect class
+// Skeleton placeholder
 const shimmerClass =
   "bg-gray-300 relative overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-r before:from-gray-300 before:via-gray-200 before:to-gray-300 before:animate-shimmer";
-
-// Skeleton for user card with h2 and h3 placeholders
 const UserCardSkeleton = () => (
   <div className={`rounded-2xl p-6 mt-10 h-100 ${shimmerClass} flex flex-col justify-between`}></div>
 );
 
-// Search & Filter Controls
 const UserControls = ({ searchTerm, setSearchTerm, filterCompany, setFilterCompany, companyList }) => {
   const { theme } = useContext(ThemeContext);
-
   return (
     <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
       <input
@@ -23,7 +18,7 @@ const UserControls = ({ searchTerm, setSearchTerm, filterCompany, setFilterCompa
         placeholder="Search by username..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
-        className={`w-full sm:w-1/2 px-4 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 transition ${
+        className={`w-full sm:w-1/2 px-4 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 transition-colors duration-300 ${
           theme === "dark"
             ? "bg-gray-700 border-gray-600 text-white focus:ring-indigo-500 placeholder-gray-300"
             : "bg-gray-100 border-gray-300 text-gray-900 focus:ring-indigo-300 placeholder-gray-500"
@@ -32,7 +27,7 @@ const UserControls = ({ searchTerm, setSearchTerm, filterCompany, setFilterCompa
       <select
         value={filterCompany}
         onChange={(e) => setFilterCompany(e.target.value)}
-        className={`w-full sm:w-1/2 px-4 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 transition ${
+        className={`w-full sm:w-1/2 px-4 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 transition-colors duration-300 ${
           theme === "dark"
             ? "bg-gray-700 border-gray-600 text-white focus:ring-indigo-500"
             : "bg-gray-100 border-gray-300 text-gray-900 focus:ring-indigo-300"
@@ -50,7 +45,7 @@ const UserControls = ({ searchTerm, setSearchTerm, filterCompany, setFilterCompa
 const UserList = ({ users, setIsLoading, onEditClick }) => {
   const { theme } = useContext(ThemeContext);
 
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterCompany, setFilterCompany] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -85,7 +80,7 @@ const UserList = ({ users, setIsLoading, onEditClick }) => {
         <button
           onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
           disabled={currentPage === 1}
-          className={`px-4 py-2 rounded-md text-sm font-semibold transition ${
+          className={`px-4 py-2 rounded-md text-sm font-semibold transition-colors duration-300 ${
             currentPage === 1
               ? "bg-gray-200 text-gray-500 cursor-not-allowed"
               : theme === "dark"
@@ -100,7 +95,7 @@ const UserList = ({ users, setIsLoading, onEditClick }) => {
           <button
             key={page}
             onClick={() => setCurrentPage(page)}
-            className={`px-3 py-1 rounded-md font-medium transition ${
+            className={`px-3 py-1 rounded-md font-medium transition-colors duration-300 ${
               currentPage === page
                 ? theme === "dark"
                   ? "bg-indigo-500 text-white"
@@ -117,7 +112,7 @@ const UserList = ({ users, setIsLoading, onEditClick }) => {
         <button
           onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
           disabled={currentPage === totalPages}
-          className={`px-4 py-2 rounded-md text-sm font-semibold transition ${
+          className={`px-4 py-2 rounded-md text-sm font-semibold transition-colors duration-300 ${
             currentPage === totalPages
               ? "bg-gray-200 text-gray-500 cursor-not-allowed"
               : theme === "dark"
@@ -132,8 +127,8 @@ const UserList = ({ users, setIsLoading, onEditClick }) => {
   };
 
   return (
-    <div className={`p-6 transition ${theme === "dark" ? "bg-gray-900" : "bg-gray-50"}`}>
-      <h1 className={`text-3xl font-bold text-center mb-8 transition ${theme === "dark" ? "text-white" : "text-gray-800"}`}>
+    <div className={`p-6 transition-colors duration-300 ${theme === "dark" ? "bg-gray-900 text-white" : "bg-gray-50 text-black"}`}>
+      <h1 className={`text-3xl font-bold text-center mb-8 transition-colors duration-300 ${theme === "dark" ? "text-white" : "text-gray-800"}`}>
         User Directory
       </h1>
 
@@ -153,7 +148,7 @@ const UserList = ({ users, setIsLoading, onEditClick }) => {
             <UserCard key={user.id} user={user} onEditClick={onEditClick} />
           ))
         ) : (
-          <p className={`col-span-full text-center transition ${theme === "dark" ? "text-gray-300" : "text-gray-500"}`}>
+          <p className={`col-span-full text-center transition-colors duration-300 ${theme === "dark" ? "text-gray-300" : "text-gray-500"}`}>
             No users match your criteria.
           </p>
         )}

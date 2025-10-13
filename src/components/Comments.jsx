@@ -3,16 +3,12 @@ import { useParams, useLocation, Link } from "react-router-dom";
 import { fetchPostComments } from "../api/userService";
 import { ThemeContext } from "../context/ThemeContext";
 
-// Shimmer effect class
 const shimmerClass =
   "relative overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-r before:from-gray-300 before:via-gray-200 before:to-gray-300 before:animate-shimmer";
 
-// Skeleton for comments
 const CommentSkeleton = ({ theme }) => {
   const bg = theme === "dark" ? "bg-gray-700" : "bg-gray-300";
-  return (
-    <div className={`rounded-xl p-4 mb-4 h-28 ${shimmerClass} ${bg}`}></div>
-  );
+  return <div className={`rounded-xl p-4 mb-4 h-28 ${shimmerClass} ${bg}`}></div>;
 };
 
 const Comments = ({ setIsLoading }) => {
@@ -59,10 +55,10 @@ const Comments = ({ setIsLoading }) => {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-center mb-6 mt-6"> {/* added mt-6 */}
         <Link
           to={`/user/${userId}/posts`}
-          className={theme === "dark" ? "text-indigo-400 font-semibold hover:text-indigo-300" : "text-indigo-600 font-semibold hover:text-indigo-800"}
+          className={theme === "dark" ? "text-blue-500 font-semibold hover:text-blue-700" : "text-blue-500 font-semibold hover:text-blue-400"} // navbar color
         >
           &larr; Back to Posts
         </Link>
@@ -74,7 +70,7 @@ const Comments = ({ setIsLoading }) => {
 
       <div className="space-y-4">
         {comments.map((comment) => (
-          <div key={comment.id} className={`shadow-md rounded-xl p-4 border ${cardBg}`}>
+          <div key={comment.id} className={`shadow-md rounded-xl p-4 border transition-colors duration-300 ${cardBg}`}>
             <p className="font-semibold">{comment.name}</p>
             <p className="text-sm leading-relaxed">{comment.body}</p>
             <p className="text-xs mt-1 text-gray-400">{comment.email}</p>

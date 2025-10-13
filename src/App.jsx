@@ -11,32 +11,33 @@ const Navbar = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
-    <nav className="w-full bg-blue-600 shadow-md py-3 px-4 flex justify-between items-center text-white">
-      <div className="font-bold text-xl sm:text-2xl md:text-3xl lg:text-xl truncate">
+    <nav className={`w-full py-3 px-4 flex justify-between items-center shadow-md transition-colors duration-300 ${
+      theme === "dark" ? "bg-red-500 text-white" : "bg-blue-600 text-white"
+    }`}>
+      <div className="font-bold text-xl sm:text-2xl md:text-3xl truncate">
         User Directory App
       </div>
 
       <div className="flex items-center gap-4">
         <a
           href="/"
-          className="text-white font-bold hover:bg-blue-500 transition px-3 py-1 rounded-md text-sm sm:text-base"
+          className="font-bold hover:underline transition"
         >
           Home
         </a>
         <a
           href="#"
-          className="text-white font-bold hover:bg-blue-500 transition px-3 py-1 rounded-md text-sm sm:text-base"
+          className="font-bold hover:underline transition"
         >
           About
         </a>
 
-        {/* Dark/Light Mode Toggle */}
         <button
           onClick={toggleTheme}
-          className={`px-3 py-1 rounded-md font-semibold transition text-sm sm:text-base ${
+          className={`px-3 py-1 rounded-md font-semibold transition duration-300 ${
             theme === "dark"
-              ? "bg-gray-700 text-white hover:bg-gray-600"
-              : "bg-white text-indigo-600 hover:bg-gray-200"
+              ? "bg-blue-500 text-white-500"
+              : "bg-red-500 text-white-500 "
           }`}
         >
           {theme === "light" ? "Dark Mode" : "Light Mode"}
@@ -69,12 +70,9 @@ const App = () => {
 
   return (
     <Router>
-      {!isLoading && <Navbar />}
-      <div
-        className={`min-h-screen p-6 md:p-12 ${
-          theme === "dark" ? "bg-gray-900 text-white" : "bg-gray-50 text-black"
-        }`}
-      >
+      <div className={`min-h-screen transition-colors duration-300 ${theme === "dark" ? "bg-gray-900 text-white" : "bg-gray-50 text-black"}`}>
+        {!isLoading && <Navbar />}
+
         {editingUser && (
           <EditUser
             userToEdit={editingUser}
@@ -82,6 +80,7 @@ const App = () => {
             onCancel={() => setEditingUser(null)}
           />
         )}
+
         <Routes>
           <Route
             path="/"
