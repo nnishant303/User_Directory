@@ -161,7 +161,7 @@ const UserDetail = ({ setIsLoading }) => {
 
   return (
     <div>
-      <div className="flex items-center justify-between  mt-7">
+      <div className="flex items-center justify-between mt-7">
         <Link
           to="/"
           className={
@@ -170,7 +170,8 @@ const UserDetail = ({ setIsLoading }) => {
               : "text-indigo-600 font-semibold hover:text-indigo-800"
           }
         >
-          &larr; Back to User List
+          <span className="sm:hidden">&larr;</span>
+          <span className="hidden sm:inline">&larr; Back to User List</span>
         </Link>
       </div>
 

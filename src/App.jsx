@@ -9,6 +9,7 @@ import { ThemeContext } from "./context/ThemeContext";
 
 const Navbar = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const [isOpen, setIsOpen] = useState(false); // For hamburger
 
   return (
     <nav
@@ -23,20 +24,7 @@ const Navbar = () => {
 
       {/* Links + Theme Toggle */}
       <div className="flex items-center space-x-2 sm:space-x-4">
-        <a
-          href="/"
-          className="font-semibold text-xs sm:text-sm md:text-base hover:underline transition"
-        >
-          Home
-        </a>
-
-        <a
-          href="#"
-          className="font-semibold text-xs sm:text-sm md:text-base hover:underline transition"
-        >
-          About
-        </a>
-
+        {/* Theme Toggle */}
         <button
           onClick={toggleTheme}
           className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-md font-semibold transition-all duration-300 text-xs sm:text-sm md:text-base ${
@@ -47,6 +35,35 @@ const Navbar = () => {
         >
           {theme === "light" ? "Dark Mode" : "Light Mode"}
         </button>
+
+        {/* Hamburger Menu for small screens */}
+        <div className="sm:hidden relative">
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-2 rounded-md focus:outline-none bg-gray-100 dark:bg-gray-700"
+          >
+            <span className="block w-5 h-0.5 bg-black dark:bg-white mb-1"></span>
+            <span className="block w-5 h-0.5 bg-black dark:bg-white mb-1"></span>
+            <span className="block w-5 h-0.5 bg-black dark:bg-white"></span>
+          </button>
+
+          {isOpen && (
+            <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-700 shadow-lg rounded-md flex flex-col">
+              <a href="/" className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">Home</a>
+              <a href="#" className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">About</a>
+            </div>
+          )}
+        </div>
+
+        {/* Normal Links for larger screens */}
+        <div className="hidden sm:flex items-center space-x-2 sm:space-x-4">
+          <a href="/" className="font-semibold text-xs sm:text-sm md:text-base hover:underline transition">
+            Home
+          </a>
+          <a href="#" className="font-semibold text-xs sm:text-sm md:text-base hover:underline transition">
+            About
+          </a>
+        </div>
       </div>
     </nav>
   );
