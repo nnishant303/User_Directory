@@ -12,7 +12,7 @@ const Navbar = () => {
 
   return (
     <nav className={`w-full py-3 px-4 flex justify-between items-center shadow-md transition-colors duration-300 ${
-      theme === "dark" ? "bg-red-500 text-white" : "bg-blue-600 text-white"
+      theme === "dark" ? "bg-slate-700 text-white" : "bg-blue-600 text-white"
     }`}>
       <div className="font-bold text-xl sm:text-2xl md:text-3xl truncate">
         User Directory App
@@ -36,8 +36,8 @@ const Navbar = () => {
           onClick={toggleTheme}
           className={`px-3 py-1 rounded-md font-semibold transition duration-300 ${
             theme === "dark"
-              ? "bg-blue-500 text-white-500"
-              : "bg-red-500 text-white-500 "
+              ? "bg-white text-black"
+              : "bg-black text-white "
           }`}
         >
           {theme === "light" ? "Dark Mode" : "Light Mode"}
