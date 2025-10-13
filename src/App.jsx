@@ -31,7 +31,7 @@ const Navbar = () => {
             theme === "dark"
               ? "bg-gray-200 text-black hover:bg-gray-300"
               : "bg-black text-white hover:bg-gray-800"
-          } mr-13`}
+          } mr-8`}
         >
           {theme === "light" ? "Dark Mode" : "Light Mode"}
         </button>
