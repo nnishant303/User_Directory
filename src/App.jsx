@@ -31,7 +31,7 @@ const Navbar = () => {
             theme === "dark"
               ? "bg-gray-200 text-black hover:bg-gray-300"
               : "bg-black text-white hover:bg-gray-800"
-          }`}
+          } mr-13`}
         >
           {theme === "light" ? "Dark Mode" : "Light Mode"}
         </button>
@@ -48,7 +48,7 @@ const Navbar = () => {
           </button>
 
           {isOpen && (
-            <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-700 shadow-lg rounded-md flex flex-col">
+            <div className="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-700 shadow-lg rounded-md flex flex-col ">
               <a href="/" className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">Home</a>
               <a href="#" className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600">About</a>
             </div>
@@ -56,7 +56,7 @@ const Navbar = () => {
         </div>
 
         {/* Normal Links for larger screens */}
-        <div className="hidden sm:flex items-center space-x-2 sm:space-x-4">
+        <div className="hidden sm:flex items-center space-x-2 sm:space-x-15">
           <a href="/" className="font-semibold text-xs sm:text-sm md:text-base hover:underline transition">
             Home
           </a>
