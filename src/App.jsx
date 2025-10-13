@@ -11,33 +11,38 @@ const Navbar = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
-    <nav className={`w-full py-3 px-4 flex justify-between items-center shadow-md transition-colors duration-300 ${
-      theme === "dark" ? "bg-slate-700 text-white" : "bg-blue-600 text-white"
-    }`}>
-      <div className="font-bold text-xl sm:text-2xl md:text-3xl truncate">
+    <nav
+      className={`w-full py-3 px-4 flex justify-between items-center shadow-md transition-all duration-300 ${
+        theme === "dark" ? "bg-slate-800 text-white" : "bg-blue-600 text-white"
+      }`}
+    >
+      {/* App Title */}
+      <div className="font-bold text-lg sm:text-xl md:text-2xl truncate">
         User Directory App
       </div>
 
-      <div className="flex items-center gap-4">
+      {/* Links + Theme Toggle */}
+      <div className="flex items-center space-x-2 sm:space-x-4">
         <a
           href="/"
-          className="font-bold hover:underline transition"
+          className="font-semibold text-xs sm:text-sm md:text-base hover:underline transition"
         >
           Home
         </a>
+
         <a
           href="#"
-          className="font-bold hover:underline transition"
+          className="font-semibold text-xs sm:text-sm md:text-base hover:underline transition"
         >
           About
         </a>
 
         <button
           onClick={toggleTheme}
-          className={`px-3 py-1 rounded-md font-semibold transition duration-300 ${
+          className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-md font-semibold transition-all duration-300 text-xs sm:text-sm md:text-base ${
             theme === "dark"
-              ? "bg-white text-black"
-              : "bg-black text-white "
+              ? "bg-gray-200 text-black hover:bg-gray-300"
+              : "bg-black text-white hover:bg-gray-800"
           }`}
         >
           {theme === "light" ? "Dark Mode" : "Light Mode"}
