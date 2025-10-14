@@ -43,7 +43,7 @@ const PostCard = ({ post, theme }) => {
 const PostSkeleton = ({ theme }) => {
   const skeletonBg = theme === "dark" ? "bg-gray-700" : "bg-gray-300";
   return (
-    <div className={`rounded-2xl p-6 h-56 ${shimmerClass} ${skeletonBg}`}>
+    <div className={`rounded-2xl p-6 h-72 ${shimmerClass} ${skeletonBg}`}>
       <div className="h-6 w-3/4 mb-3 rounded bg-white"></div>
       <div className="h-4 w-full mb-2 rounded bg-white"></div>
       <div className="h-4 w-full mb-2 rounded bg-white"></div>
@@ -145,22 +145,9 @@ const UserDetail = ({ setIsLoading }) => {
     );
   };
 
-  if (loading) {
-    return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-        {Array(itemsPerPage)
-          .fill(0)
-          .map((_, i) => (
-            <PostSkeleton key={i} theme={theme} />
-          ))}
-      </div>
-    );
-  }
-
-  if (error) return <h2 className="text-center text-red-500 mt-6">{error}</h2>;
-
   return (
     <div>
+      {/* Back Link */}
       <div className="flex items-center justify-between mt-7">
         <Link
           to="/"
@@ -177,11 +164,11 @@ const UserDetail = ({ setIsLoading }) => {
           >
             &larr; Back
           </span>
-
           <span className="hidden sm:inline">&larr; Back to User List</span>
         </Link>
       </div>
 
+      {/* Page Title */}
       <h1
         className={`text-3xl font-bold text-center mb-8 ${
           theme === "dark" ? "text-gray-100" : "text-gray-900"
@@ -190,15 +177,26 @@ const UserDetail = ({ setIsLoading }) => {
         Posts by User {id}
       </h1>
 
+      {/* Posts Grid */}
       <div className="overflow-hidden">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {currentPosts.map((post) => (
-            <PostCard key={post.id} post={post} theme={theme} />
-          ))}
+          {loading
+            ? Array(itemsPerPage)
+                .fill(0)
+                .map((_, i) => <PostSkeleton key={i} theme={theme} />)
+            : currentPosts.map((post) => (
+                <PostCard key={post.id} post={post} theme={theme} />
+              ))}
         </div>
       </div>
 
-      <PaginationControls />
+      {/* Pagination */}
+      {!loading && <PaginationControls />}
+
+      {/* Error Message */}
+      {error && (
+        <h2 className="text-center text-red-500 mt-6">{error}</h2>
+      )}
     </div>
   );
 };

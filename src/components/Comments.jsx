@@ -43,27 +43,14 @@ const Comments = ({ setIsLoading }) => {
     getComments();
   }, [postId, setIsLoading]);
 
-  if (loading || (!comments.length && !error)) {
-    return (
-      <div className="p-6 mt-6">
-        {Array(5)
-          .fill(0)
-          .map((_, i) => (
-            <CommentSkeleton key={i} theme={theme} />
-          ))}
-      </div>
-    );
-  }
-
-  if (error) return <h2 className="text-center text-red-500 mt-6">{error}</h2>;
-
   const cardBg =
     theme === "dark"
       ? "bg-gray-800 text-gray-100 border-gray-700"
       : "bg-white text-gray-900 border-gray-200";
 
   return (
-    <div>
+    <div className="p-6">
+      {/* Back Link */}
       <div className="flex justify-between items-center mb-6 mt-6">
         <Link
           to={`/user/${userId}/posts`}
@@ -84,6 +71,7 @@ const Comments = ({ setIsLoading }) => {
         </Link>
       </div>
 
+      {/* Page Title */}
       <h1
         className={`text-2xl font-bold mb-6 ${
           theme === "dark" ? "text-gray-100" : "text-gray-900"
@@ -92,18 +80,28 @@ const Comments = ({ setIsLoading }) => {
         Comments for Post {postId}
       </h1>
 
+      {/* Comments / Skeleton Grid */}
       <div className="space-y-4">
-        {comments.map((comment) => (
-          <div
-            key={comment.id}
-            className={`shadow-md rounded-xl p-4 border transition-colors duration-300 ${cardBg}`}
-          >
-            <p className="font-semibold">{comment.name}</p>
-            <p className="text-sm leading-relaxed">{comment.body}</p>
-            <p className="text-xs mt-1 text-gray-400">{comment.email}</p>
-          </div>
-        ))}
+        {loading
+          ? Array(5)
+              .fill(0)
+              .map((_, i) => <CommentSkeleton key={i} theme={theme} />)
+          : comments.map((comment) => (
+              <div
+                key={comment.id}
+                className={`shadow-md rounded-xl p-4 border transition-colors duration-300 ${cardBg}`}
+              >
+                <p className="font-semibold">{comment.name}</p>
+                <p className="text-sm leading-relaxed">{comment.body}</p>
+                <p className="text-xs mt-1 text-gray-400">{comment.email}</p>
+              </div>
+            ))}
       </div>
+
+      {/* Error Message */}
+      {error && (
+        <h2 className="text-center text-red-500 mt-6">{error}</h2>
+      )}
     </div>
   );
 };
